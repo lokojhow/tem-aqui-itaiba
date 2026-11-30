@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="APP Itaíba">
 <meta name="application-name" content="APP Itaíba">
-<meta name="description" content="Tem Aqui Itaíba — comércio local, comunidade, feira do troca e feira do gado.">
+<meta name="description" content="Tem Aqui Itaíba — marketplace de lojas e delivery de comida.">
 <link rel="manifest" href="manifest.json?v=62.0">
 <link rel="icon" href="icon.svg">
 <title>APP Itaíba</title>
@@ -514,43 +514,9 @@ body{background:#fff}
   <div id="communityFeed" class="feed-grid"></div>
 </section>
 
-<section id="view-swap" class="view">
-  <div class="page-hero"><div><h1>Feira do Troca</h1><p>Venda ou troque produtos e serviços. Escolha uma categoria para encontrar mais rápido.</p></div><button class="btn btn-primary" onclick="openModal('swapModal')">+ Vender alguma coisa</button></div>
-  <div class="swap-filter-title">Categorias</div>
-  <div class="filter-row swap-category-row">
-    <button class="filter active" data-swap-category="all" onclick="setSwapCategory('all',this)">Todos</button>
-    <button class="filter" data-swap-category="Carros" onclick="setSwapCategory('Carros',this)">🚗 Carros</button>
-    <button class="filter" data-swap-category="Motos" onclick="setSwapCategory('Motos',this)">🏍️ Motos</button>
-    <button class="filter" data-swap-category="Outros veículos" onclick="setSwapCategory('Outros veículos',this)">🚙 Outros veículos</button>
-    <button class="filter" data-swap-category="Peças e acessórios" onclick="setSwapCategory('Peças e acessórios',this)">🔧 Peças e acessórios</button>
-    <button class="filter" data-swap-category="Celulares" onclick="setSwapCategory('Celulares',this)">📱 Celulares</button>
-    <button class="filter" data-swap-category="Eletrônicos" onclick="setSwapCategory('Eletrônicos',this)">📺 Eletrônicos</button>
-    <button class="filter" data-swap-category="Informática" onclick="setSwapCategory('Informática',this)">💻 Informática</button>
-    <button class="filter" data-swap-category="Eletrodomésticos" onclick="setSwapCategory('Eletrodomésticos',this)">🧊 Eletrodomésticos</button>
-    <button class="filter" data-swap-category="Móveis" onclick="setSwapCategory('Móveis',this)">🛋️ Móveis</button>
-    <button class="filter" data-swap-category="Imóveis" onclick="setSwapCategory('Imóveis',this)">🏠 Imóveis</button>
-    <button class="filter" data-swap-category="Serviços" onclick="setSwapCategory('Serviços',this)">🧰 Serviços</button>
-    <button class="filter" data-swap-category="Moda e calçados" onclick="setSwapCategory('Moda e calçados',this)">👕 Moda e calçados</button>
-    <button class="filter" data-swap-category="Casa e jardim" onclick="setSwapCategory('Casa e jardim',this)">🌿 Casa e jardim</button>
-    <button class="filter" data-swap-category="Construção e ferramentas" onclick="setSwapCategory('Construção e ferramentas',this)">🧱 Construção e ferramentas</button>
-    <button class="filter" data-swap-category="Agro e máquinas" onclick="setSwapCategory('Agro e máquinas',this)">🚜 Agro e máquinas</button>
-    <button class="filter" data-swap-category="Bicicletas" onclick="setSwapCategory('Bicicletas',this)">🚲 Bicicletas</button>
-    <button class="filter" data-swap-category="Esporte e lazer" onclick="setSwapCategory('Esporte e lazer',this)">⚽ Esporte e lazer</button>
-    <button class="filter" data-swap-category="Infantil" onclick="setSwapCategory('Infantil',this)">🧸 Infantil</button>
-    <button class="filter" data-swap-category="Outros" onclick="setSwapCategory('Outros',this)">📦 Outros</button>
-  </div>
-  <div class="swap-filter-title">Condição do item</div>
-  <div class="filter-row"><button class="filter active" onclick="setSwapFilter('all',this)">Todas</button><button class="filter" onclick="setSwapFilter('Novo',this)">Novo</button><button class="filter" onclick="setSwapFilter('Seminovo',this)">Seminovo</button><button class="filter" onclick="setSwapFilter('Usado',this)">Usado</button><button class="filter" onclick="setSwapFilter('mine',this)">Meus anúncios</button></div>
-  <div class="sort-toolbar"><span class="sort-title">Organizar anúncios</span><label class="sort-control">Ordenar por <select id="swapSort" onchange="setSwapSort(this.value)"><option value="recent">Anúncios recentes</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="oldest">Mais antigos</option></select></label></div>
-  <div id="swapGrid" class="market-grid"></div>
-</section>
 
-<section id="view-cattle" class="view">
-  <div class="page-hero"><div><h1>Feira do Gado</h1><p>Uma área separada para anunciar boi, vaca, ovelha, cabra e outros animais de criação.</p></div><button class="btn btn-primary" onclick="openModal('cattleModal')">+ Anunciar animal</button></div>
-  <div class="filter-row"><button class="filter active" onclick="setCattleFilter('all',this)">Todos</button><button class="filter" onclick="setCattleFilter('Bovino',this)">Bovinos</button><button class="filter" onclick="setCattleFilter('Ovino',this)">Ovinos</button><button class="filter" onclick="setCattleFilter('Caprino',this)">Caprinos</button><button class="filter" onclick="setCattleFilter('mine',this)">Meus anúncios</button></div>
-  <div class="sort-toolbar"><span class="sort-title">Organizar animais anunciados</span><label class="sort-control">Ordenar por <select id="cattleSort" onchange="setCattleSort(this.value)"><option value="recent">Anúncios recentes</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="oldest">Mais antigos</option></select></label></div>
-  <div id="cattleGrid" class="market-grid"></div>
-</section>
+
+
 
 
 <section id="view-food" class="view">
