@@ -1,5 +1,5 @@
 /* Tem Aqui — Service Worker V61, sem páginas administrativas embutidas */
-const CACHE = "tem-aqui-itaiba-v64-food-promo-2026-11-30";
+const CACHE = "tem-aqui-itaiba-v65-six-tab-nav-2026-11-30";
 const CORE_ASSETS = [
   "./",
   "./index.html",
