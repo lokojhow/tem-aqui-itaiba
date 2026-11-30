@@ -1,5 +1,5 @@
 /* Tem Aqui — Service Worker V61, sem páginas administrativas embutidas */
-const CACHE = "tem-aqui-itaiba-v63-food-promo-2026-11-29";
+const CACHE = "tem-aqui-itaiba-v64-food-promo-2026-11-30";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,8 +9,8 @@ const CORE_ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./supabase-config.js",
-  "./access-control.js?v=61.0",
-  "./online.js?v=61.0",
+  "./access-control.js?v=62.0",
+  "./online.js?v=62.7",
   "./cart.js?v=2.0"
 ];
 self.addEventListener('install', event => {
