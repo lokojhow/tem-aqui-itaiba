@@ -52,7 +52,7 @@
 
   // Efeito "onda" nos botões principais
   document.addEventListener('pointerdown', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.btn-primary, .btn-blue, .btn-wa, .access-action, #shopGrid .partner-info button, .modern-home-search > button');
+    var b = ev.target.closest && ev.target.closest('.btn-primary, .btn-blue, .btn-wa, .add-cart, .tq-btn-primary, .access-action, .modern-home-search > button:not(.voice-search-button)');
     if (!b) return;
     var r = b.getBoundingClientRect();
     var s = Math.max(r.width, r.height);
