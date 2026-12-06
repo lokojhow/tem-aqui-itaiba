@@ -1,5 +1,5 @@
 /* Tem Aqui — Service Worker V61, sem páginas administrativas embutidas */
-const CACHE = "tem-aqui-itaiba-v66-marketplace-2026-11-30";
+const CACHE = "tem-aqui-itaiba-v67-visual-moderno-2026-12-06";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,9 @@ const CORE_ASSETS = [
   "./supabase-config.js",
   "./access-control.js?v=62.0",
   "./online.js?v=66.0",
-  "./cart.js?v=2.0"
+  "./cart.js?v=2.0",
+  "./modern.css?v=1.0",
+  "./modern.js?v=1.0"
 ];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
