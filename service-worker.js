@@ -1,5 +1,5 @@
 /* Tem Aqui — Service Worker V61, sem páginas administrativas embutidas */
-const CACHE = "tem-aqui-itaiba-v68-visual-profissional-2026-12-06";
+const CACHE = "tem-aqui-itaiba-v69-visual-profissional-2026-12-06";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const CORE_ASSETS = [
   "./access-control.js?v=62.0",
   "./online.js?v=66.0",
   "./cart.js?v=3.0",
-  "./modern.css?v=2.0",
+  "./modern.css?v=2.1",
   "./modern.js?v=2.0"
 ];
 self.addEventListener('install', event => {

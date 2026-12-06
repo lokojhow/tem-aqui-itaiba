@@ -88,9 +88,9 @@ html body #app .header{background:#fff!important;border-bottom:1px solid var(--p
 #app .marketplace-categories .tq-more .tq-i{width:26px;height:26px;stroke-width:2.6}
 
 /* ---------- Destaque principal (substitui a imagem da cidade) ---------- */
-#app .tq-hero{margin-top:14px;background:linear-gradient(120deg,#f3f7ff 0%,#eaf1ff 55%,#e3edff 100%);border:1px solid #dfe8f8;border-radius:var(--p-r-lg);overflow:hidden}
+#app .tq-hero{margin-top:14px;background:linear-gradient(120deg,#f3f7ff 0%,#eaf1ff 50%,#ecf6e6 100%);border:1px solid #dfe8f8;border-radius:var(--p-r-lg);overflow:hidden}
 #app .tq-hero-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:8px;padding:22px 20px 14px}
-#app .tq-kicker{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d97706;margin-bottom:8px}
+#app .tq-kicker{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-green);margin-bottom:8px}
 #app .tq-hero h1{font-size:clamp(23px,6.2vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:800;color:var(--p-ink);margin:0 0 10px}
 #app .tq-hero h1 span{color:var(--p-blue-600)}
 #app .tq-hero p{font-size:13px;line-height:1.55;color:var(--p-muted);margin:0 0 16px;max-width:430px}
@@ -100,8 +100,8 @@ html body #app .header{background:#fff!important;border-bottom:1px solid var(--p
 #app .tq-btn .tq-i{width:16px;height:16px;stroke-width:2.2}
 #app .tq-btn-primary{background:var(--p-blue);color:#fff;border:0}
 #app .tq-btn-primary:hover{background:#0b3c8a}
-#app .tq-btn-outline{background:#fff;color:var(--p-ink);border:1px solid var(--p-line)}
-#app .tq-btn-outline:hover{border-color:var(--p-blue-100)}
+#app .tq-btn-outline{background:#fff;color:var(--p-green);border:1.5px solid #b9dfa0}
+#app .tq-btn-outline:hover{background:var(--p-green-50);border-color:var(--p-green)}
 #app .tq-hero-art{position:relative;height:190px}
 #app .tq-orb{position:absolute;left:8%;right:0;bottom:6px;height:44px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0%,#fff 45%,rgba(255,255,255,0) 72%);box-shadow:0 18px 30px -18px rgba(13,71,161,.35)}
 #app .tq-hero-art img{position:absolute;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(15,23,42,.18));animation:tq-float 6s ease-in-out infinite}
@@ -113,7 +113,7 @@ html body #app .header{background:#fff!important;border-bottom:1px solid var(--p
 #app .tq-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #dfe8f8;background:rgba(255,255,255,.7)}
 #app .tq-trust>div{display:flex;align-items:center;gap:8px;padding:11px 10px;min-width:0}
 #app .tq-trust>div+div{border-left:1px solid #e3eaf6}
-#app .tq-trust .tq-i{width:20px;height:20px;color:#d97706}
+#app .tq-trust .tq-i{width:20px;height:20px;color:var(--p-green)}
 #app .tq-trust b{display:block;font-size:11px;font-weight:700;color:var(--p-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app .tq-trust small{display:block;font-size:9.5px;color:var(--p-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
