@@ -1,5 +1,5 @@
 /* Tem Aqui — Service Worker V61, sem páginas administrativas embutidas */
-const CACHE = "tem-aqui-itaiba-v71-icone-itaiba-2026-12-06";
+const CACHE = "tem-aqui-itaiba-v72-voltar-celular-2026-12-06";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,10 +10,11 @@ const CORE_ASSETS = [
   "./icon-512.png",
   "./supabase-config.js",
   "./access-control.js?v=62.0",
-  "./online.js?v=66.0",
-  "./cart.js?v=3.0",
+  "./online.js?v=67.0",
+  "./cart.js?v=3.1",
   "./modern.css?v=2.1",
-  "./modern.js?v=2.0"
+  "./modern.js?v=2.0",
+  "./back-nav.js?v=1.0"
 ];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

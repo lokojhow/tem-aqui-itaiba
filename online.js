@@ -487,7 +487,7 @@
 
   function firstRemoteMedia(value) {
     const first = normalizeMediaItems(value)[0];
-    return typeof first === 'string' && /^https?:\/\//i.test(first) ? first : '';
+    return typeof first === 'string' && /^(https?:\/\/|data:image\/)/i.test(first) ? first : '';
   }
 
   function conversationListing(c) {
