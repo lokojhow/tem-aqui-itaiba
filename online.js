@@ -801,6 +801,25 @@
     });
     state.partnerProducts = uid ? mappedProducts.filter(p => p.owner) : [];
     state.products = mappedProducts.length ? mappedProducts.filter(p => !p.owner) : clone(defaultState.products);
+    // Temporary presentation catalogue: intentionally local only, with non-UUID IDs.
+    // No demo merchants, inventory, payments or orders are inserted into Supabase.
+    const demoCatalog = [["mercado","Mercado Modelo","Mercado","categoria-supermercado.webp","🛒",null,[["Arroz tipo 1 (5 kg)",24.9,"🍚"],["Feijão carioca (1 kg)",7.49,"🫘"],["Óleo de soja (900 ml)",7.99,"🫗"],["Café torrado (250 g)",14.9,"☕"],["Leite integral (1 L)",5.49,"🥛"]]],["moda","Vitrine da Moda","Moda e Calçados","categoria-moda.webp","👕",null,[["Camiseta básica",39.9,"👕"],["Calça jeans",99.9,"👖"],["Vestido casual",79.9,"👗"],["Tênis casual",119.9,"👟"],["Bolsa feminina",69.9,"👜"]]],["celular","Conecta Celulares","Eletrônicos","categoria-eletronicos.webp","📱",null,[["Smartphone 128 GB",899.9,"📱"],["Carregador USB-C",39.9,"🔌"],["Fone Bluetooth",69.9,"🎧"],["Capa de celular",24.9,"📱"],["Caixa de som portátil",89.9,"🔊"]]],["acougue","Casa das Carnes","Frigoríficos e Açougues","categoria-carnes.webp","🥩",null,[["Alcatra (1 kg)",44.9,"🥩"],["Frango inteiro (1 kg)",13.9,"🍗"],["Linguiça toscana (1 kg)",22.9,"🌭"],["Carne moída (1 kg)",29.9,"🥩"],["Costela bovina (1 kg)",28.9,"🍖"]]],["farmacia","Farmácia Modelo","Farmácia","categoria-farmacia.webp","✚",null,[["Protetor solar FPS 50",39.9,"🧴"],["Creme dental (90 g)",5.99,"🪥"],["Sabonete líquido (250 ml)",12.9,"🧼"],["Escova dental",7.9,"🪥"],["Fraldas descartáveis (20 un.)",29.9,"📦"]]],["beleza","Essência Beleza","Perfumaria e Beleza","categoria-beleza.webp","💄",null,[["Shampoo (350 ml)",18.9,"🧴"],["Condicionador (350 ml)",19.9,"🧴"],["Hidratante corporal",29.9,"🧴"],["Batom cremoso",16.9,"💄"],["Colônia feminina (100 ml)",59.9,"🌸"]]],["burger","Estação do Hambúrguer","Food / Delivery","categoria-food.webp","🍔","Hamburgueria",[["X-Burger",14.9,"🍔","Hambúrgueres"],["X-Bacon",21.9,"🍔","Hambúrgueres"],["X-Salada",17.9,"🍔","Hambúrgueres"],["Batata frita",12.9,"🍟","Lanches"],["Refrigerante lata",5,"🥤","Bebidas"]]],["pizza","Forno & Sabor","Food / Delivery","categoria-food.webp","🍕","Pizzaria",[["Pizza calabresa",39.9,"🍕","Pizzas"],["Pizza muçarela",36.9,"🍕","Pizzas"],["Pizza frango com requeijão",44.9,"🍕","Pizzas"],["Pizza portuguesa",43.9,"🍕","Pizzas"],["Refrigerante 2 L",11.9,"🥤","Bebidas"]]],["marmita","Sabor de Casa","Food / Delivery","categoria-food.webp","🍱","Comida caseira",[["Marmita de frango",19.9,"🍱","Marmitas"],["Marmita de carne",24.9,"🍱","Marmitas"],["Feijoada individual",24.9,"🍲","Marmitas"],["Bife acebolado com acompanhamentos",25.9,"🥩","Restaurantes"],["Suco natural (300 ml)",6.9,"🧃","Bebidas"]]],["sushi","Sushi da Vila","Food / Delivery","categoria-food.webp","🍣","Comida japonesa",[["Combinado sushi 10 peças",29.9,"🍣","Restaurantes"],["Combinado sushi 20 peças",54.9,"🍣","Restaurantes"],["Hot roll 8 peças",24.9,"🍣","Restaurantes"],["Temaki de salmão",27.9,"🍙","Restaurantes"],["Yakisoba de frango",29.9,"🍜","Restaurantes"]]],["espetinho","Brasa no Espeto","Food / Delivery","categoria-food.webp","🍢","Espetinhos",[["Espetinho bovino",8.9,"🍢","Lanches"],["Espetinho de frango",7.9,"🍢","Lanches"],["Espetinho de queijo",7.5,"🧀","Lanches"],["Porção de mandioca",12.9,"🍟","Restaurantes"],["Combo 3 espetinhos e farofa",26.9,"🍢","Restaurantes"]]]];
+    const demoPrefix = 'demo-itaiba-';
+    const demoArt = (symbol, title, banner = false) => {
+      const safe = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
+      const w = banner ? 720 : 400, h = banner ? 280 : 320;
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" rx="24" fill="#edf5f9"/><circle cx="'+(banner?125:200)+'" cy="'+(banner?140:137)+'" r="'+(banner?96:105)+'" fill="#d7e9f5"/><text x="'+(banner?125:200)+'" y="'+(banner?172:174)+'" text-anchor="middle" font-size="'+(banner?96:100)+'">'+safe(symbol)+'</text>'+(banner?'<text x="242" y="132" font-family="sans-serif" font-weight="bold" font-size="32" fill="#123e7e">'+safe(title)+'</text><text x="242" y="171" font-family="sans-serif" font-size="22" fill="#1c713d">LOJA DEMONSTRATIVA</text>':'<text x="200" y="286" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#31536b">PRODUTO DEMONSTRATIVO</text>')+'</svg>';
+      return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    };
+    for (const [slug, label, category, iconFile, icon, foodType, entries] of demoCatalog) {
+      const id = demoPrefix + slug;
+      const name = label + ' (Demonstração)';
+      state.stores.push({id,name,icon,logoUrl:new URL(iconFile,location.origin+'/').href,bannerUrl:demoArt(icon,label,true),storefrontTitle:name,categoryCards:[],primaryColor:'#0759F8',secondaryColor:'#69B329',textColor:'#17243A',rating:'Demonstração',address:'Itaíba — estabelecimento fictício',whatsapp:'',foodEnabled:!!foodType,foodOnly:false,foodType:foodType||'',foodMinimumOrder:0,foodAcceptingOrders:false,foodEstimatedMinutes:0,foodOpen:false});
+      entries.forEach(([productName, price, productIcon, foodSection], index) => {
+        state.products.push({id:id+'-'+(index+1),remote:false,owner:false,storeId:id,name:productName,description:'Item fictício para demonstração do Tem Aqui. Não disponível para compra real.',available:true,category,store:name,contact:'',price,oldPrice:price,stock:20,variationType:'none',variants:[],icon:productIcon,sponsored:false,popular:0,deliveryType:'arrange',deliveryFee:0,deliveryArea:'Somente demonstração',deliveryEstimate:'',foodSection:foodSection||null,preparationMinutes:null,serves:null,mediaId:demoArt(productIcon,productName),createdAt:0});
+      });
+    }
+
 
     const authorIds = [
       ...(postRes.data || []).map(x => x.author_id),
@@ -1684,6 +1703,7 @@ window.requestPartnership = async function () {
   };
 
   openChat = async function (seller, context, avatar = '💬', referenceType = '', referenceId = '') {
+    if (String(seller||'').endsWith(' (Demonstração)') || String(referenceId||'').startsWith('demo-itaiba-')) return toast('Loja demonstrativa: não há atendimento ou venda real.');
     if (needsLogin()) return;
     const target = findContact(seller, context, referenceType, referenceId);
     if (!target?.userId) {
