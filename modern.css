@@ -385,3 +385,17 @@ html body #app .product-card .tq-chat-btn,html body #partnerStoreOverlay .produc
 @media(max-width:380px){#app .product-card .add-cart svg,#partnerStoreOverlay .product-card .add-cart svg{display:none}}
 #app .home-load-more .btn{min-width:0;max-width:100%}
 #partnerStoreOverlay{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+
+/* V74 — seletor de cidade, preservando a marca e o catálogo de Itaíba. */
+#app .topbar .tq-city-trigger{position:relative;min-width:0;gap:0;text-decoration:none;cursor:pointer}
+#app .tq-city-trigger .tq-city-chevron{display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;color:var(--p-blue);margin-left:-4px;align-self:center}
+#app .tq-city-trigger:focus-visible{outline:2px solid var(--p-blue);outline-offset:3px;border-radius:6px}
+#tqCityDialog{width:min(390px,calc(100% - 28px));max-height:calc(100dvh - 32px);border:1px solid #e4eaf2;border-radius:20px;padding:20px;background:#fff;color:#17243a;box-shadow:0 20px 70px #0f172a35;overflow:auto}
+#tqCityDialog::backdrop{background:#0f172a80}
+#tqCityDialog .tq-city-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#tqCityDialog h2{margin:0;font-size:20px;color:#0d47a1}
+#tqCityDialog p{font-size:13px;color:#64748b;margin:8px 0 16px}
+#tqCityDialog .tq-city-head button{width:36px;height:36px;border:0;border-radius:50%;background:#f1f5f9;font-size:24px;color:#334155;cursor:pointer}
+#tqCityDialog .tq-city-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;font-weight:700;color:#0d47a1;background:#fff;border:1px solid #dbe5ef;border-radius:12px;padding:14px;margin-top:10px;text-decoration:none;cursor:pointer}
+#tqCityDialog .tq-city-current{border-color:#69b329;background:#f3faed}
+#tqCityDialog .tq-city-option small{font-size:11px;color:#397c13;white-space:nowrap}

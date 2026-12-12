@@ -1,5 +1,5 @@
-/* Tem Aqui — Service Worker V73, catálogo responsivo */
-const CACHE = "tem-aqui-itaiba-v73-catalogo-responsivo-2026-12-12";
+/* Tem Aqui — Service Worker V74, seletor de cidades */
+const CACHE = "tem-aqui-itaiba-v74-seletor-cidades-2026-12-12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,7 @@ const CORE_ASSETS = [
   "./access-control.js?v=62.0",
   "./online.js?v=67.0",
   "./cart.js?v=3.2",
-  "./modern.css?v=2.2",
+  "./modern.css?v=2.3",
   "./modern.js?v=2.1",
   "./back-nav.js?v=1.0"
 ];
