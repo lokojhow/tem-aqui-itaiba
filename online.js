@@ -2328,7 +2328,7 @@ window.requestPartnership = async function () {
       const firstImage = media[0] || '';
       return `<article class="product-manage-card"><div class="product-manage-top"><div class="product-manage-thumb">${firstImage?`<img src="${esc(firstImage)}" alt="${esc(product.name)}" loading="lazy">`:(product.icon||'📦')}</div><div class="product-manage-info"><h3>${esc(product.name)}</h3><p>${esc(adminManagedStore.store_name)} • ${esc(product.category)}</p></div></div><div class="product-manage-prices"><strong>${money(product.price)}</strong>${Number(product.oldPrice||0)>Number(product.price||0)?`<del>${money(product.oldPrice)}</del>`:''}</div><div class="product-manage-meta"><span>${product.available===false?'Esgotado':'Disponível'}</span><span>Estoque: ${Number(product.stock||0)}</span>${productVariantSummary(product)?`<span>Opções: ${esc(productVariantSummary(product))}</span>`:''}<span>${dl.icon} ${dl.text}</span></div><div class="product-manage-actions"><button class="btn btn-soft" onclick="openEditProduct('${product.id}')">✏️ Editar</button><button class="btn btn-danger" onclick="deletePartnerProduct('${product.id}')">🗑️ Apagar</button></div></article>`;
     }).join('');
-    c.innerHTML = `<div class="admin-managed-banner"><div><h2>Administrando: ${esc(adminManagedStore.store_name)}</h2><p>Todos os produtos cadastrados aqui permanecem vinculados a esta loja. A senha do parceiro não é utilizada.</p></div><button class="btn btn-soft" onclick="leaveAdminPartnerStore()">← Voltar aos parceiros</button></div><div class="admin-partner-metrics"><div class="admin-partner-metric"><small>Produtos</small><b>${products.length}</b></div><div class="admin-partner-metric"><small>Status da parceria</small><b style="font-size:16px">${esc(partnerStatusLabel(adminManagedStore.partner_status))}</b></div><div class="admin-partner-metric"><small>Mensalidade</small><b style="font-size:18px">${money(Number(adminManagedStore.monthly_fee||0))}</b></div><div class="admin-partner-metric"><small>Próximo vencimento</small><b style="font-size:16px">${partnerDate(adminManagedStore.next_due_date)}</b></div><div class="admin-partner-metric"><small>Pagamento</small><b style="font-size:16px">${esc(paymentStatusLabel(adminManagedStore.payment_status))}</b></div></div><div class="admin-managed-products-head"><div><h3>Produtos da loja</h3><div class="section-sub">Cadastre, edite preços, estoque, descrições e fotos sem sair desta área.</div></div><div class="admin-partner-actions"><button class="btn btn-soft" onclick="openAdminPartnerForm('${adminManagedStore.id}')">Editar parceiro</button>${isFarmaciaSaoSebastiaoStore(adminManagedStore)?'<button id="adminPharmacyImportButton" class="btn btn-primary" onclick="importFarmaciaSaoSebastiaoProducts()">📦 Importar produtos da farmácia</button>':''}${isBoiBomStore(adminManagedStore)?'<button id="adminBoiBomTangImportButton" class="btn btn-primary" onclick="importBoiBomTangProducts()">🥤 Adicionar 9 sabores Tang</button>':''}<button class="btn btn-primary" onclick="openNewProductModal()">＋ Cadastrar produto</button></div></div><div class="products-manage-help">Depois de salvar ou apagar um produto, você continuará nesta mesma loja.</div><div class="products-manage-list">${cards || '<div class="empty">Nenhum produto cadastrado nesta loja.</div>'}</div>`;
+    c.innerHTML = `<div class="admin-managed-banner"><div><h2>Administrando: ${esc(adminManagedStore.store_name)}</h2><p>Todos os produtos cadastrados aqui permanecem vinculados a esta loja. A senha do parceiro não é utilizada.</p></div><button class="btn btn-soft" onclick="leaveAdminPartnerStore()">← Voltar aos parceiros</button></div><div class="admin-partner-metrics"><div class="admin-partner-metric"><small>Produtos</small><b>${products.length}</b></div><div class="admin-partner-metric"><small>Status da parceria</small><b style="font-size:16px">${esc(partnerStatusLabel(adminManagedStore.partner_status))}</b></div><div class="admin-partner-metric"><small>Mensalidade</small><b style="font-size:18px">${money(Number(adminManagedStore.monthly_fee||0))}</b></div><div class="admin-partner-metric"><small>Próximo vencimento</small><b style="font-size:16px">${partnerDate(adminManagedStore.next_due_date)}</b></div><div class="admin-partner-metric"><small>Pagamento</small><b style="font-size:16px">${esc(paymentStatusLabel(adminManagedStore.payment_status))}</b></div></div><div class="admin-managed-products-head"><div><h3>Produtos da loja</h3><div class="section-sub">Cadastre, edite preços, estoque, descrições e fotos sem sair desta área.</div></div><div class="admin-partner-actions"><button class="btn btn-soft" onclick="openAdminPartnerForm('${adminManagedStore.id}')">Editar parceiro</button>${isFarmaciaSaoSebastiaoStore(adminManagedStore)?'<button id="adminPharmacyImportButton" class="btn btn-primary" onclick="importFarmaciaSaoSebastiaoProducts()">📦 Importar produtos da farmácia</button>':''}<button class="btn btn-primary" onclick="openNewProductModal()">＋ Cadastrar produto</button></div></div><div class="products-manage-help">Depois de salvar ou apagar um produto, você continuará nesta mesma loja.</div><div class="products-manage-list">${cards || '<div class="empty">Nenhum produto cadastrado nesta loja.</div>'}</div>`;
   }
 
 
@@ -2340,12 +2340,6 @@ window.requestPartnership = async function () {
     const name = normalizePharmacyImportText(store?.store_name || store?.name || '');
     return name.includes('farmacia sao sebastiao') || name === 'sao sebastiao' || name.includes('sao sebastiao farmacia');
   }
-
-  function isBoiBomStore(store = adminManagedStore) {
-    const name = normalizePharmacyImportText(store?.store_name || store?.name || '');
-    return name.includes('frigorifico boi bom') || name.includes('boi bom') || name.includes('frigorifico boibom') || name.includes('boibom');
-  }
-
 
   function farmaciaImportTargetStore() {
     if (isAdmin() && adminManagedStore && isFarmaciaSaoSebastiaoStore(adminManagedStore)) {
@@ -2501,145 +2495,6 @@ window.requestPartnership = async function () {
     }
   };
 
-  function boiBomTangImportTargetStore() {
-    if (isAdmin() && adminManagedStore && isBoiBomStore(adminManagedStore)) {
-      return { id: adminManagedStore.id, name: adminManagedStore.store_name || 'Frigorífico Boi Bom', mode: 'admin' };
-    }
-    if (isPartner() && onlineStore && ownStoreApproved() && isBoiBomStore(onlineStore)) {
-      return { id: onlineStore.id, name: onlineStore.name || 'Frigorífico Boi Bom', mode: 'partner' };
-    }
-    return null;
-  }
-
-  async function boiBomTangImportImage(dataUrl, productName) {
-    if (!dataUrl) throw new Error('A foto preparada não foi encontrada.');
-    const response = await fetch(dataUrl);
-    if (!response.ok) throw new Error('Não foi possível preparar a foto.');
-    const blob = await response.blob();
-    const path = `${currentUserId()}/frigorifico-boi-bom/tang-${pharmacyImportSlug(productName)}.webp`;
-    const { error } = await onlineClient.storage.from('public-media').upload(path, blob, {
-      cacheControl: '3600',
-      upsert: true,
-      contentType: 'image/webp'
-    });
-    if (error) throw error;
-    return onlineClient.storage.from('public-media').getPublicUrl(path).data.publicUrl;
-  }
-
-  window.importBoiBomTangProducts = async function () {
-    const targetStore = boiBomTangImportTargetStore();
-    if (!targetStore) return toast('Abra o Frigorífico Boi Bom com uma conta autorizada.');
-    const bundle = window.BOI_BOM_TANG_IMPORT;
-    if (!bundle?.products?.length) {
-      alert('O arquivo boi-bom-tang-produtos.js não foi carregado. Envie esse arquivo novamente para a pasta principal do GitHub.');
-      return;
-    }
-    const total = bundle.products.length;
-    if (!confirm(`Adicionar ${total} sabores Tang ao Frigorífico Boi Bom?\n\nPreço: R$ 1,49 por unidade\nEstoque: 100 unidades de cada sabor`)) return;
-
-    const button = document.getElementById('adminBoiBomTangImportButton') || document.getElementById('partnerBoiBomTangImportButton');
-    const originalText = button?.textContent || '🥤 Adicionar 9 sabores Tang';
-    if (button) { button.disabled = true; button.textContent = `Preparando ${total} produtos...`; }
-
-    let inserted = 0;
-    let skipped = 0;
-    let failed = 0;
-    let photosOk = 0;
-    let photosFailed = 0;
-    const failures = [];
-    try {
-      const storeId = targetStore.id;
-      const [existingResult, categoryResult] = await Promise.all([
-        onlineClient.from('products').select('id,name').eq('store_id', storeId),
-        onlineClient.from('categories').select('id,name,slug').eq('active', true)
-      ]);
-      if (existingResult.error) throw existingResult.error;
-      if (categoryResult.error) console.warn('Não foi possível carregar categorias:', categoryResult.error);
-
-      const existing = new Map((existingResult.data || []).map(item => [normalizePharmacyImportText(item.name), item.id]));
-      const categories = categoryResult.data || [];
-      const marketCategory = categories.find(item => ['supermercado','mercado'].includes(normalizePharmacyImportText(item.slug)))
-        || categories.find(item => ['supermercado','mercado'].includes(normalizePharmacyImportText(item.name)))
-        || categories.find(item => normalizePharmacyImportText(item.name).includes('alimentos'))
-        || null;
-
-      for (let index = 0; index < bundle.products.length; index++) {
-        const product = bundle.products[index];
-        if (button) button.textContent = `Criando ${index + 1} de ${total}...`;
-        const normalizedName = normalizePharmacyImportText(product.name);
-        if (existing.has(normalizedName)) { skipped++; continue; }
-
-        try {
-          const payload = {
-            store_id: storeId,
-            category_id: marketCategory?.id || null,
-            name: product.name,
-            description: 'Refresco em pó Tang, envelope de 18 g. Preço por unidade. Estoque inicial cadastrado com 100 unidades.',
-            price: 1.49,
-            promotional_price: null,
-            image_url: null,
-            image_urls: [],
-            stock_quantity: 100,
-            available: true,
-            sponsored: false,
-            variation_type: 'none',
-            variants: [],
-            food_section: null,
-            preparation_minutes: null,
-            serves: null,
-            delivery_type: null,
-            delivery_fee: null
-          };
-
-          const insertResult = await onlineClient.from('products').insert(payload).select('id').single();
-          if (insertResult.error) throw insertResult.error;
-          const productId = insertResult.data?.id;
-          existing.set(normalizedName, productId);
-          inserted++;
-
-          if (productId && bundle.images && product.image) {
-            try {
-              if (button) button.textContent = `Foto ${index + 1} de ${total}...`;
-              const dataUrl = bundle.images[product.image];
-              const imageUrl = await boiBomTangImportImage(dataUrl, product.name);
-              const updateResult = await onlineClient.from('products').update({
-                image_url: imageUrl,
-                image_urls: [imageUrl]
-              }).eq('id', productId).eq('store_id', storeId);
-              if (updateResult.error) throw updateResult.error;
-              photosOk++;
-            } catch (photoError) {
-              photosFailed++;
-              console.error('Produto criado, mas a foto falhou:', product.name, photoError);
-            }
-          }
-        } catch (error) {
-          failed++;
-          failures.push(`${product.name}: ${normalizeError(error)}`);
-          console.error('Falha ao criar produto', product.name, error);
-        }
-      }
-
-      if (targetStore.mode === 'admin') {
-        await refreshAdminManagedStoreAfterProductChange();
-      } else {
-        await loadPublicData();
-        returnToProductsPanelAfterSave();
-      }
-      const summary = `Importação concluída. Produtos criados: ${inserted}. Já existentes: ${skipped}. Falhas: ${failed}. Fotos anexadas: ${photosOk}. Fotos que falharam: ${photosFailed}.`;
-      toast(summary);
-      alert(summary + (failures.length ? `\n\nPrimeiras falhas:\n${failures.slice(0, 5).join('\n')}` : '\n\nOs sabores Tang estão disponíveis por R$ 1,49, com 100 unidades de cada.'));
-    } catch (error) {
-      console.error(error);
-      const message = normalizeError(error);
-      toast(message);
-      alert('Não foi possível iniciar a importação.\n\n' + message);
-    } finally {
-      const freshButton = document.getElementById('adminBoiBomTangImportButton') || document.getElementById('partnerBoiBomTangImportButton');
-      if (freshButton) { freshButton.disabled = false; freshButton.textContent = originalText; }
-    }
-  };
-
   async function refreshAdminManagedStoreAfterProductChange() {
     await loadPublicData();
     renderHome();
@@ -2748,7 +2603,7 @@ window.requestPartnership = async function () {
       }
       const dl = deliveryLabel({ deliveryType: 'default' });
       const ownPartnerStatus = onlineStore.partner_status || (onlineStore.approved ? 'approved' : 'pending');
-      c.innerHTML = `<div class="section-head"><div><h2>Painel do Parceiro</h2><div class="section-sub">${esc(onlineStore.name)} • ${esc(partnerStatusLabel(ownPartnerStatus))}</div></div><button class="btn btn-soft" onclick="logoutOnline()">Sair</button></div><div class="stats"><div class="stat"><small>Produtos</small><b>${state.partnerProducts.length}</b><span class="status ${ownPartnerStatus === 'approved' ? 'ok' : 'warn'}">${esc(partnerStatusLabel(ownPartnerStatus))}</span></div><div class="stat"><small>Publicações</small><b>${state.ownPosts.length}</b></div><div class="stat"><small>Entrega padrão</small><b style="font-size:16px">${dl.icon} ${dl.text}</b></div></div><div class="quick-actions"><button onclick="openNewProductModal()">▦ Cadastrar produto</button>${isFarmaciaSaoSebastiaoStore(onlineStore)?'<button id="partnerPharmacyImportButton" onclick="importFarmaciaSaoSebastiaoProducts()">📦 Adicionar 49 produtos</button>':''}${isBoiBomStore(onlineStore)?'<button id="partnerBoiBomTangImportButton" onclick="importBoiBomTangProducts()">🥤 Adicionar 9 sabores Tang</button>':''}<button onclick="showAccountPanel('delivery',document.querySelector('[data-account-panel=\"delivery\"]'))">🚚 Configurar entrega</button><button onclick="showAccountPanel('foodSettings',document.querySelector('[data-account-panel=\"foodSettings\"]'))">🍔 Configurar Food</button><button onclick="openAppTools()">↗ Compartilhar aplicativo</button><button onclick="openModal('communityModal')">🎥 Publicar conteúdo</button></div>`;
+      c.innerHTML = `<div class="section-head"><div><h2>Painel do Parceiro</h2><div class="section-sub">${esc(onlineStore.name)} • ${esc(partnerStatusLabel(ownPartnerStatus))}</div></div><button class="btn btn-soft" onclick="logoutOnline()">Sair</button></div><div class="stats"><div class="stat"><small>Produtos</small><b>${state.partnerProducts.length}</b><span class="status ${ownPartnerStatus === 'approved' ? 'ok' : 'warn'}">${esc(partnerStatusLabel(ownPartnerStatus))}</span></div><div class="stat"><small>Publicações</small><b>${state.ownPosts.length}</b></div><div class="stat"><small>Entrega padrão</small><b style="font-size:16px">${dl.icon} ${dl.text}</b></div></div><div class="quick-actions"><button onclick="openNewProductModal()">▦ Cadastrar produto</button>${isFarmaciaSaoSebastiaoStore(onlineStore)?'<button id="partnerPharmacyImportButton" onclick="importFarmaciaSaoSebastiaoProducts()">📦 Adicionar 49 produtos</button>':''}<button onclick="showAccountPanel('delivery',document.querySelector('[data-account-panel=\"delivery\"]'))">🚚 Configurar entrega</button><button onclick="showAccountPanel('foodSettings',document.querySelector('[data-account-panel=\"foodSettings\"]'))">🍔 Configurar Food</button><button onclick="openAppTools()">↗ Compartilhar aplicativo</button><button onclick="openModal('communityModal')">🎥 Publicar conteúdo</button></div>`;
     } else if (panel === 'profile') {
       const email = onlineSession?.user?.email || '';
       const whatsapp = onlineProfile?.whatsapp || onlineSession?.user?.user_metadata?.whatsapp || '';
@@ -2759,7 +2614,7 @@ window.requestPartnership = async function () {
         c.innerHTML = `<h2>Meus produtos</h2><div class="empty">Esta área está indisponível. Situação da loja: <b>${esc(status)}</b>.</div>`;
         return;
       }
-      c.innerHTML = `<div class="section-head"><div><h2>Meus produtos</h2><div class="section-sub">Edite, troque fotos ou apague produtos sem sair desta área.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap">${isFarmaciaSaoSebastiaoStore(onlineStore)?'<button id="partnerPharmacyImportButton" class="btn btn-primary" onclick="importFarmaciaSaoSebastiaoProducts()">📦 Adicionar 49 produtos</button>':''}${isBoiBomStore(onlineStore)?'<button id="partnerBoiBomTangImportButton" class="btn btn-primary" onclick="importBoiBomTangProducts()">🥤 Adicionar 9 sabores Tang</button>':''}<button class="btn btn-primary" onclick="openNewProductModal()">+ Cadastrar</button></div></div><div class="products-manage-help">Ao salvar uma alteração, esta tela continuará aberta para você editar o próximo produto.</div><div class="products-manage-list">${state.partnerProducts.map(p => { const dl = deliveryLabel(p); const media = normalizeRemoteMediaList(p.mediaId, null); const firstImage = media[0] || ''; return `<article class="product-manage-card"><div class="product-manage-top"><div class="product-manage-thumb">${firstImage ? `<img src="${esc(firstImage)}" alt="${esc(p.name)}" loading="lazy">` : (p.icon || '📦')}</div><div class="product-manage-info"><h3>${esc(p.name)}</h3><p>${esc(p.store)} • ${esc(p.category)}</p></div></div><div class="product-manage-prices"><strong>${money(p.price)}</strong>${Number(p.oldPrice||0)>Number(p.price||0)?`<del>${money(p.oldPrice)}</del>`:''}</div><div class="product-manage-meta"><span>${p.available===false?'Esgotado':'Disponível'}</span><span>Estoque: ${Number(p.stock||0)}</span>${productVariantSummary(p)?`<span>Opções: ${esc(productVariantSummary(p))}</span>`:''}<span>${dl.icon} ${dl.text}</span></div><div class="product-manage-actions"><button type="button" class="btn btn-soft" onclick="openEditProduct('${p.id}')">✏️ Editar</button><button type="button" class="btn btn-danger" onclick="deletePartnerProduct('${p.id}')">🗑️ Apagar</button></div></article>`; }).join('') || '<div class="empty">Nenhum produto cadastrado.</div>'}</div>`;
+      c.innerHTML = `<div class="section-head"><div><h2>Meus produtos</h2><div class="section-sub">Edite, troque fotos ou apague produtos sem sair desta área.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap">${isFarmaciaSaoSebastiaoStore(onlineStore)?'<button id="partnerPharmacyImportButton" class="btn btn-primary" onclick="importFarmaciaSaoSebastiaoProducts()">📦 Adicionar 49 produtos</button>':''}<button class="btn btn-primary" onclick="openNewProductModal()">+ Cadastrar</button></div></div><div class="products-manage-help">Ao salvar uma alteração, esta tela continuará aberta para você editar o próximo produto.</div><div class="products-manage-list">${state.partnerProducts.map(p => { const dl = deliveryLabel(p); const media = normalizeRemoteMediaList(p.mediaId, null); const firstImage = media[0] || ''; return `<article class="product-manage-card"><div class="product-manage-top"><div class="product-manage-thumb">${firstImage ? `<img src="${esc(firstImage)}" alt="${esc(p.name)}" loading="lazy">` : (p.icon || '📦')}</div><div class="product-manage-info"><h3>${esc(p.name)}</h3><p>${esc(p.store)} • ${esc(p.category)}</p></div></div><div class="product-manage-prices"><strong>${money(p.price)}</strong>${Number(p.oldPrice||0)>Number(p.price||0)?`<del>${money(p.oldPrice)}</del>`:''}</div><div class="product-manage-meta"><span>${p.available===false?'Esgotado':'Disponível'}</span><span>Estoque: ${Number(p.stock||0)}</span>${productVariantSummary(p)?`<span>Opções: ${esc(productVariantSummary(p))}</span>`:''}<span>${dl.icon} ${dl.text}</span></div><div class="product-manage-actions"><button type="button" class="btn btn-soft" onclick="openEditProduct('${p.id}')">✏️ Editar</button><button type="button" class="btn btn-danger" onclick="deletePartnerProduct('${p.id}')">🗑️ Apagar</button></div></article>`; }).join('') || '<div class="empty">Nenhum produto cadastrado.</div>'}</div>`;
     } else if (panel === 'delivery') {
       if (!onlineStore) {
         c.innerHTML = '<h2>Entrega e frete</h2><div class="empty">Cadastre uma loja antes de configurar a entrega.</div>';
