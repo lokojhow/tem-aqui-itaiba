@@ -3,6 +3,19 @@
    e os botões ganham um efeito de "onda" ao tocar. */
 (function () {
   'use strict';
+  // Keep in-page navigation clear of the actual sticky header, including landscape/PWA.
+  function syncHeaderOffset(){
+    var header=document.querySelector('#app .header');
+    if(header)document.documentElement.style.setProperty('--tq-header-offset',(Math.ceil(header.getBoundingClientRect().height)+8)+'px');
+  }
+  function watchHeader(){
+    syncHeaderOffset();
+    var header=document.querySelector('#app .header');
+    if(header&&'ResizeObserver' in window)new ResizeObserver(syncHeaderOffset).observe(header);
+    window.addEventListener('resize',syncHeaderOffset,{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchHeader,{once:true});
+  else watchHeader();
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
 

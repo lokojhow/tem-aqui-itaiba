@@ -1,5 +1,5 @@
-/* Tem Aqui — Service Worker V61, sem páginas administrativas embutidas */
-const CACHE = "tem-aqui-itaiba-v72-voltar-celular-2026-12-06";
+/* Tem Aqui — Service Worker V73, catálogo responsivo */
+const CACHE = "tem-aqui-itaiba-v73-catalogo-responsivo-2026-12-12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -11,9 +11,9 @@ const CORE_ASSETS = [
   "./supabase-config.js",
   "./access-control.js?v=62.0",
   "./online.js?v=67.0",
-  "./cart.js?v=3.1",
-  "./modern.css?v=2.1",
-  "./modern.js?v=2.0",
+  "./cart.js?v=3.2",
+  "./modern.css?v=2.2",
+  "./modern.js?v=2.1",
   "./back-nav.js?v=1.0"
 ];
 self.addEventListener('install', event => {
@@ -26,7 +26,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key !== CACHE && key.startsWith('tem-aqui-itaiba-')).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });

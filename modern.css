@@ -336,3 +336,52 @@ html body #partnerStoreOverlay #partnerContact{background:var(--p-blue)!importan
 #app .nav-btn{display:inline-flex;align-items:center;gap:7px}
 #app .nav-btn b{margin:0!important;display:grid}
 #app .nav-btn b .tq-i{width:19px;height:19px}
+
+/* V73 — catálogo fluido, fotos integrais e áreas de segurança (navegador/PWA). */
+html{scroll-padding-top:var(--tq-header-offset,160px);scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#app .global-promo-strip{padding-top:env(safe-area-inset-top,0px)}
+#app main:has(#view-home.active),#app main:has(#view-food.active){width:100%;max-width:none;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+html body #app main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+html body #app .bottom-nav{padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))!important}
+#app #homeProductGrid,#app #promoGrid,#app #foodProductGrid,#partnerStoreOverlay .partner-products{
+  --tq-card-min:140px;
+  display:grid!important;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tq-card-min)),1fr))!important;
+  grid-auto-flow:row!important;
+  grid-auto-columns:auto!important;
+  align-items:stretch;gap:10px!important;
+  overflow:visible!important;scroll-snap-type:none!important;
+  width:100%;min-width:0;
+}
+@media(min-width:520px){
+  #app #homeProductGrid,#app #promoGrid,#app #foodProductGrid,#partnerStoreOverlay .partner-products{--tq-card-min:165px;gap:12px!important}
+}
+@media(min-width:900px){
+  #app #homeProductGrid,#app #promoGrid,#app #foodProductGrid,#partnerStoreOverlay .partner-products{--tq-card-min:190px;gap:14px!important}
+}
+#app #homeProductGrid>.empty,#app #promoGrid>.empty,#app #foodProductGrid>.empty,#partnerStoreOverlay .partner-products>p{grid-column:1/-1}
+html body #app .product-card,html body #partnerStoreOverlay .product-card,#app .food-card{min-width:0!important;width:auto!important;max-width:100%;height:100%;display:flex;flex-direction:column}
+html body #app .product-media,html body #app .food-card-media,html body #partnerStoreOverlay .product-media{
+  position:relative;display:grid!important;place-items:center!important;
+  width:100%!important;min-width:0!important;min-height:0!important;
+  height:auto!important;aspect-ratio:4/3!important;padding:0!important;
+  background:#fff!important;overflow:hidden!important;flex:none;
+}
+html body #app :is(.product-media,.food-card-media)>.media-gallery-card,html body #partnerStoreOverlay .product-media>.media-gallery-card{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;background:#fff!important;
+}
+html body #app :is(.product-media,.food-card-media) :is(img,video),html body #partnerStoreOverlay .product-media :is(img,video){
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;
+  padding:7px!important;object-fit:contain!important;object-position:center!important;transform:none!important;background:#fff!important;
+}
+#app .food-card-body{display:flex;flex:1;flex-direction:column;min-width:0}
+#app .food-card-actions{margin-top:auto;display:flex;flex-wrap:wrap}
+#app .food-card-actions>.btn:first-child{flex:1;min-width:0;white-space:normal}
+html body #app .product-card .actions.cart-actions,html body #partnerStoreOverlay .product-card .actions.cart-actions{grid-template-columns:minmax(0,1fr) 36px!important;gap:4px!important}
+html body #app .product-card .add-cart,html body #partnerStoreOverlay .product-card .add-cart{min-width:0!important;white-space:normal;overflow-wrap:anywhere;padding-inline:4px!important}
+html body #app .product-card .tq-chat-btn,html body #partnerStoreOverlay .product-card .tq-chat-btn{width:36px!important;min-width:0!important}
+#app .product-card .add-cart svg,#partnerStoreOverlay .product-card .add-cart svg{flex-shrink:0}
+@media(max-width:380px){#app .product-card .add-cart svg,#partnerStoreOverlay .product-card .add-cart svg{display:none}}
+#app .home-load-more .btn{min-width:0;max-width:100%}
+#partnerStoreOverlay{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
