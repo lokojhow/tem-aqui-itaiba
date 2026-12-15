@@ -262,8 +262,8 @@
       <div class="admin-card" style="margin-top:16px">
         <div class="section-head"><div><h3>Novas contas cadastradas</h3><div class="section-sub">${esc(periodLabel)} · Toda a rede Tem Aqui · Data real de criação da conta</div></div><b>${recentAccountsError?'—':dashboardNumber(recentTotal)}</b></div>
         ${recentAccountsError?'<div class="empty">Não foi possível consultar as contas. Use Atualizar para tentar novamente.</div>':recentItems.length?`
-          <div class="admin-report-table-wrap"><table class="mini-table admin-report-table"><thead><tr><th>Nome</th><th>E-mail</th><th>Data e hora do cadastro</th></tr></thead><tbody>
-          ${recentItems.map(item=>`<tr><td>${esc(item.name||'Não informado')}</td><td>${esc(item.email||'Não informado')}</td><td>${esc(item.created_at?new Date(item.created_at).toLocaleString('pt-BR',{timeZone:'America/Recife'}):'Não informada')}</td></tr>`).join('')}
+          <div class="admin-report-table-wrap"><table class="mini-table admin-report-table"><thead><tr><th>Nome</th><th>E-mail</th><th>Cidade informada</th><th>Data e hora do cadastro</th></tr></thead><tbody>
+          ${recentItems.map(item=>`<tr><td>${esc(item.name||'Não informado')}</td><td>${esc(item.email||'Não informado')}</td><td>${esc(item.city||'Não informada')}</td><td>${esc(item.created_at?new Date(item.created_at).toLocaleString('pt-BR',{timeZone:'America/Recife'}):'Não informada')}</td></tr>`).join('')}
           </tbody></table></div>
           <div class="admin-dashboard-toolbar" style="margin:12px 0 0"><small>Exibindo ${dashboardNumber(recentOffset+1)}–${dashboardNumber(recentOffset+recentItems.length)} de ${dashboardNumber(recentTotal)}</small><div>${recentOffset>0?`<button class="btn btn-soft" onclick="changeAdminAccountsPage(${Math.max(0,recentOffset-recentPageSize)})">Anterior</button>`:''} ${recentOffset+recentItems.length<recentTotal?`<button class="btn btn-soft" onclick="changeAdminAccountsPage(${recentOffset+recentPageSize})">Próxima</button>`:''}</div></div>`:'<div class="empty">Nenhuma conta criada neste período.</div>'}
       </div>
@@ -1084,8 +1084,9 @@
     const nome = document.getElementById('signupName').value.trim();
     const email = document.getElementById('signupEmail').value.trim();
     const whatsapp = document.getElementById('signupWhatsapp').value.trim();
+    const city = document.getElementById('signupCity').value.trim();
     const password = document.getElementById('signupPassword').value;
-    if (!nome || !email || !password) return toast('Preencha nome, e-mail e senha.');
+    if (!nome || !email || !password || !city || city.length > 100) return toast('Preencha nome, e-mail, cidade e senha.');
     if (password.length < 8) return toast('Use uma senha com pelo menos 8 caracteres.');
 
     setBusy(button, true, 'Criando conta...');
@@ -1093,7 +1094,7 @@
       const { data, error } = await onlineClient.auth.signUp({
         email,
         password,
-        options: { data: { nome, whatsapp } }
+        options: { data: { nome, whatsapp, signup_city: city } }
       });
       if (error) throw error;
       if (!data.session) {
