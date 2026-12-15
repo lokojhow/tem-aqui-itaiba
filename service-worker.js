@@ -1,5 +1,5 @@
-/* Tem Aqui — Service Worker V75, limpeza de integração legada */
-const CACHE = "tem-aqui-itaiba-v75-limpeza-legado-2026-12-12";
+/* Tem Aqui — Service Worker V76, relatório de contas */
+const CACHE = "tem-aqui-itaiba-v76-relatorio-contas-2026-12-15";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,7 @@ const CORE_ASSETS = [
   "./icon-512.png",
   "./supabase-config.js",
   "./access-control.js?v=62.0",
-  "./online.js?v=68.0",
+  "./online.js?v=69.0",
   "./cart.js?v=3.2",
   "./modern.css?v=2.3",
   "./modern.js?v=2.1",
