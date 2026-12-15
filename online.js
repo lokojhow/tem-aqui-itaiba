@@ -217,13 +217,18 @@
     return analyticsViewLabels[value] || value || 'Outra área';
   }
 
-  function renderAdminDashboard(data) {
+  function renderAdminDashboard(data, recentAccounts, recentAccountsError) {
     const c = document.getElementById('accountContent');
     if (!c) return;
     const daily = Array.isArray(data?.daily) ? data.daily : [];
     const topViews = Array.isArray(data?.top_views) ? data.top_views : [];
     const maxAccess = Math.max(1, ...daily.map(item => Number(item.accesses || 0)));
     const days = Number(data?.period_days || adminDashboardPeriod || 30);
+    const recentItems = Array.isArray(recentAccounts?.items) ? recentAccounts.items : [];
+    const recentTotal = Number(recentAccounts?.total || 0);
+    const recentOffset = Number(recentAccounts?.offset || 0);
+    const recentPageSize = Number(recentAccounts?.page_size || 50);
+    const periodLabel = days===1?'Últimas 24 horas':`Últimos ${days} dias`;
     const metric = (label, value, detail = '') => `<div class="admin-metric"><small>${esc(label)}</small><b>${dashboardNumber(value)}</b>${detail ? `<span>${esc(detail)}</span>` : ''}</div>`;
     c.innerHTML = `
       <div class="section-head">
@@ -242,7 +247,7 @@
       <div class="admin-dashboard-grid">
         ${metric('Contas criadas', data?.accounts_total, 'Contas no sistema de autenticação')}
         ${metric('Perfis de usuários', data?.profiles_total, 'Perfis disponíveis no aplicativo')}
-        ${metric('Novas contas no período', data?.new_accounts_period, days===1?'Últimas 24 horas':`Últimos ${days} dias`)}
+        <div class="admin-metric"><small>Novas contas na rede</small><b>${recentAccountsError?'—':dashboardNumber(recentTotal)}</b><span>${esc(periodLabel)} · Toda a rede Tem Aqui</span></div>
         ${metric('Acessos hoje', data?.accesses_today, 'Sessões de até 30 minutos')}
         ${metric(days===1?'Acessos nas últimas 24 horas':`Acessos em ${days} dias`, data?.accesses_period, 'Aberturas do aplicativo')}
         ${metric('Pessoas no período', data?.unique_visitors_period, 'Aparelhos ou contas diferentes')}
@@ -252,6 +257,14 @@
         ${metric('Lojas ativas', data?.stores_active, 'Aprovadas e visíveis')}
         ${metric('Produtos ativos', data?.products_active, 'Disponíveis para pesquisa')}
         ${metric('Pedidos no período', data?.orders_period, days===1?'Criados nas últimas 24 horas':`Criados nos últimos ${days} dias`)}
+      </div>
+      <div class="admin-card" style="margin-top:16px">
+        <div class="section-head"><div><h3>Novas contas cadastradas</h3><div class="section-sub">${esc(periodLabel)} · Toda a rede Tem Aqui · Data real de criação da conta</div></div><b>${recentAccountsError?'—':dashboardNumber(recentTotal)}</b></div>
+        ${recentAccountsError?'<div class="empty">Não foi possível consultar as contas. Use Atualizar para tentar novamente.</div>':recentItems.length?`
+          <div class="admin-report-table-wrap"><table class="mini-table admin-report-table"><thead><tr><th>Nome</th><th>E-mail</th><th>Data e hora do cadastro</th></tr></thead><tbody>
+          ${recentItems.map(item=>`<tr><td>${esc(item.name||'Não informado')}</td><td>${esc(item.email||'Não informado')}</td><td>${esc(item.created_at?new Date(item.created_at).toLocaleString('pt-BR',{timeZone:'America/Recife'}):'Não informada')}</td></tr>`).join('')}
+          </tbody></table></div>
+          <div class="admin-dashboard-toolbar" style="margin:12px 0 0"><small>Exibindo ${dashboardNumber(recentOffset+1)}–${dashboardNumber(recentOffset+recentItems.length)} de ${dashboardNumber(recentTotal)}</small><div>${recentOffset>0?`<button class="btn btn-soft" onclick="changeAdminAccountsPage(${Math.max(0,recentOffset-recentPageSize)})">Anterior</button>`:''} ${recentOffset+recentItems.length<recentTotal?`<button class="btn btn-soft" onclick="changeAdminAccountsPage(${recentOffset+recentPageSize})">Próxima</button>`:''}</div></div>`:'<div class="empty">Nenhuma conta criada neste período.</div>'}
       </div>
       <div class="admin-dashboard-columns">
         <div class="admin-card">
@@ -273,7 +286,7 @@
       <div class="admin-dashboard-note"><b>Como os números são calculados:</b> “Acessos” contam uma nova sessão quando o aplicativo é aberto depois de aproximadamente 30 minutos. “Pessoas” contam aparelhos ou contas diferentes. O relatório começa a acumular dados somente depois desta atualização e não recupera acessos anteriores.</div>`;
   }
 
-  async function loadAdminDashboard(days = adminDashboardPeriod) {
+  async function loadAdminDashboard(days = adminDashboardPeriod, accountsOffset = 0) {
     const c = document.getElementById('accountContent');
     if (!isAdmin()) {
       if (c) c.innerHTML = '<h2>Dashboard administrativo</h2><div class="empty">Esta área é exclusiva do administrador.</div>';
@@ -282,17 +295,25 @@
     const safeDays = [1,7,30,90].includes(Number(days)) ? Number(days) : 30;
     adminDashboardPeriod = safeDays;
     if (c) c.innerHTML = '<div class="admin-loading"><b>Carregando relatório...</b><p>Consultando contas e acessos.</p></div>';
-    const { data, error } = await onlineClient.rpc('admin_dashboard_summary_city', { period_days: safeDays, p_city: APP_CITY });
+    const [{ data, error }, accountsResult] = await Promise.all([
+      onlineClient.rpc('admin_dashboard_summary_city', { period_days: safeDays, p_city: APP_CITY }),
+      onlineClient.rpc('admin_recent_accounts', { period_days: safeDays, page_offset: accountsOffset }).then(result=>result, error=>({data:null,error}))
+    ]);
+    if (!isAdmin() || adminDashboardPeriod !== safeDays) return;
     if (error) {
       console.error(error);
       if (c) c.innerHTML = `<h2>Dashboard administrativo</h2><div class="empty">Não foi possível carregar o relatório. Execute primeiro o arquivo ETAPA-11-DASHBOARD-ADMINISTRATIVO.sql no Supabase.<br><br>${esc(normalizeError(error))}</div>`;
       return;
     }
-    renderAdminDashboard(data || {});
+    renderAdminDashboard(data || {}, accountsResult.data, accountsResult.error || !accountsResult.data);
   }
 
   window.changeAdminDashboardPeriod = function (value) {
     loadAdminDashboard(Number(value));
+  };
+
+  window.changeAdminAccountsPage = function (offset) {
+    loadAdminDashboard(adminDashboardPeriod, Math.max(0, Number(offset) || 0));
   };
 
   window.refreshAdminDashboard = function () {
