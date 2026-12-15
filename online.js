@@ -232,6 +232,7 @@
       </div>
       <div class="admin-dashboard-toolbar">
         <div class="field"><label>Período do relatório</label><select id="adminDashboardPeriod" onchange="changeAdminDashboardPeriod(this.value)">
+          <option value="1" ${days===1?'selected':''}>Últimas 24 horas</option>
           <option value="7" ${days===7?'selected':''}>Últimos 7 dias</option>
           <option value="30" ${days===30?'selected':''}>Últimos 30 dias</option>
           <option value="90" ${days===90?'selected':''}>Últimos 90 dias</option>
@@ -241,16 +242,16 @@
       <div class="admin-dashboard-grid">
         ${metric('Contas criadas', data?.accounts_total, 'Contas no sistema de autenticação')}
         ${metric('Perfis de usuários', data?.profiles_total, 'Perfis disponíveis no aplicativo')}
-        ${metric('Novas contas no período', data?.new_accounts_period, `Últimos ${days} dias`)}
+        ${metric('Novas contas no período', data?.new_accounts_period, days===1?'Últimas 24 horas':`Últimos ${days} dias`)}
         ${metric('Acessos hoje', data?.accesses_today, 'Sessões de até 30 minutos')}
-        ${metric(`Acessos em ${days} dias`, data?.accesses_period, 'Aberturas do aplicativo')}
+        ${metric(days===1?'Acessos nas últimas 24 horas':`Acessos em ${days} dias`, data?.accesses_period, 'Aberturas do aplicativo')}
         ${metric('Pessoas no período', data?.unique_visitors_period, 'Aparelhos ou contas diferentes')}
-        ${metric('Usuários conectados', data?.logged_users_period, `Com login nos últimos ${days} dias`)}
+        ${metric('Usuários conectados', data?.logged_users_period, days===1?'Com login nas últimas 24 horas':`Com login nos últimos ${days} dias`)}
         ${metric('Instalações identificadas', data?.installed_devices_total, 'Aparelhos abrindo como aplicativo')}
         ${metric('Parceiros cadastrados', data?.partners_total, 'Contas com função de parceiro')}
         ${metric('Lojas ativas', data?.stores_active, 'Aprovadas e visíveis')}
         ${metric('Produtos ativos', data?.products_active, 'Disponíveis para pesquisa')}
-        ${metric('Pedidos no período', data?.orders_period, `Criados nos últimos ${days} dias`)}
+        ${metric('Pedidos no período', data?.orders_period, days===1?'Criados nas últimas 24 horas':`Criados nos últimos ${days} dias`)}
       </div>
       <div class="admin-dashboard-columns">
         <div class="admin-card">
@@ -278,7 +279,7 @@
       if (c) c.innerHTML = '<h2>Dashboard administrativo</h2><div class="empty">Esta área é exclusiva do administrador.</div>';
       return;
     }
-    const safeDays = [7,30,90].includes(Number(days)) ? Number(days) : 30;
+    const safeDays = [1,7,30,90].includes(Number(days)) ? Number(days) : 30;
     adminDashboardPeriod = safeDays;
     if (c) c.innerHTML = '<div class="admin-loading"><b>Carregando relatório...</b><p>Consultando contas e acessos.</p></div>';
     const { data, error } = await onlineClient.rpc('admin_dashboard_summary_city', { period_days: safeDays, p_city: APP_CITY });
