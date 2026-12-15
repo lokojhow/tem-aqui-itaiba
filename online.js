@@ -28,6 +28,7 @@
   let onlineFlashPromotionRows = [];
   const contactIndex = new Map();
   let adminDashboardPeriod = 30;
+  let adminDashboardRequest = 0;
   let preferredAccountPanel = null;
   try { preferredAccountPanel = sessionStorage.getItem('temAquiPreferredAccountPanel') || null; } catch (_) {}
   const analyticsViewLabels = {
@@ -294,12 +295,13 @@
     }
     const safeDays = [1,7,30,90].includes(Number(days)) ? Number(days) : 30;
     adminDashboardPeriod = safeDays;
+    const requestId = ++adminDashboardRequest;
     if (c) c.innerHTML = '<div class="admin-loading"><b>Carregando relatório...</b><p>Consultando contas e acessos.</p></div>';
     const [{ data, error }, accountsResult] = await Promise.all([
       onlineClient.rpc('admin_dashboard_summary_city', { period_days: safeDays, p_city: APP_CITY }),
       onlineClient.rpc('admin_recent_accounts', { period_days: safeDays, page_offset: accountsOffset }).then(result=>result, error=>({data:null,error}))
     ]);
-    if (!isAdmin() || adminDashboardPeriod !== safeDays) return;
+    if (!isAdmin() || requestId !== adminDashboardRequest || preferredAccountPanel !== 'admin' || currentView !== 'account') return;
     if (error) {
       console.error(error);
       if (c) c.innerHTML = `<h2>Dashboard administrativo</h2><div class="empty">Não foi possível carregar o relatório. Execute primeiro o arquivo ETAPA-11-DASHBOARD-ADMINISTRATIVO.sql no Supabase.<br><br>${esc(normalizeError(error))}</div>`;
